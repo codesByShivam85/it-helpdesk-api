@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "IT Helpdesk Ticket Management API",
+    "description": "Ready-to-test Postman collection for the Spring Boot IT Helpdesk API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Get All Users",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/users"
+          }
+        },
+        {
+          "name": "Create User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Karan Malhotra\",\n  \"email\": \"karan.malhotra@company.com\",\n  \"department\": \"IT Support\",\n  \"role\": \"SUPPORT_AGENT\"\n}"
+            },
+            "url": "http://localhost:8080/api/users"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tickets",
+      "item": [
+        {
+          "name": "List Tickets (Paginated & Filtered)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/tickets?page=0&size=10&sortBy=createdAt&sortDir=desc"
+          }
+        },
+        {
+          "name": "Create Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Unable to push code to internal Git server\",\n  \"description\": \"Getting 403 Forbidden error after password rotation on the corporate Git repository.\",\n  \"category\": \"ACCESS_REQUEST\",\n  \"priority\": \"HIGH\",\n  \"createdByUserId\": 1\n}"
+            },
+            "url": "http://localhost:8080/api/tickets"
+          }
+        },
+        {
+          "name": "Get Ticket By ID (with Comments)",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/tickets/1"
+          }
+        },
+        {
+          "name": "Assign Ticket to Agent",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"agentId\": 3\n}"
+            },
+            "url": "http://localhost:8080/api/tickets/2/assign"
+          }
+        },
+        {
+          "name": "Update Ticket Status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"RESOLVED\"\n}"
+            },
+            "url": "http://localhost:8080/api/tickets/1/status"
+          }
+        },
+        {
+          "name": "Add Comment to Ticket",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"authorId\": 3,\n  \"message\": \"Reset VPN profile and pushed updated network config.\"\n}"
+            },
+            "url": "http://localhost:8080/api/tickets/1/comments"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        {
+          "name": "Get Dashboard Summary",
+          "request": {
+            "method": "GET",
+            "url": "http://localhost:8080/api/analytics/summary"
+          }
+        }
+      ]
+    }
+  ]
+}
